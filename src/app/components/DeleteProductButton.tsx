@@ -13,7 +13,7 @@ export function DeleteProductButton({ id, name }: Props) {
   const [isPending, startTransition] = useTransition();
 
   function handleDelete() {
-    if (!confirm(`Voulez-vous vraiment supprimer "${name}" ?`)) return;
+    if (!confirm(`Voulez-vous vraiment supprimer «\u00a0${name}\u00a0» ?`)) return;
 
     const formData = new FormData();
     formData.append("id", id);
@@ -28,11 +28,12 @@ export function DeleteProductButton({ id, name }: Props) {
 
   return (
     <button
+      type="button"
       onClick={handleDelete}
       disabled={isPending}
-      className="text-red-600 hover:underline disabled:opacity-50 cursor-pointer"
+      className="text-action text-action-danger"
     >
-      {isPending ? "Suppression..." : "Supprimer"}
+      {isPending ? "Suppression…" : "Supprimer"}
     </button>
   );
 }

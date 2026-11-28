@@ -1,35 +1,26 @@
-import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { getCartItemCount } from "@/lib/queries/cart";
+import { NavLink } from "./NavLink";
 
 export async function CartBadge() {
   const user = await getCurrentUser();
 
-  // Si pas connecte, on affiche quand meme le lien mais sans badge
+  // Si pas connecte, on affiche quand meme le lien mais sans compteur
   if (!user) {
-    return (
-      <Link
-        href="/panier"
-        className="px-3 py-1 border rounded-full text-sm hover:bg-gray-100"
-      >
-        Panier
-      </Link>
-    );
+    return <NavLink href="/panier">Panier</NavLink>;
   }
 
   const count = await getCartItemCount(user.id);
 
   return (
-    <Link
-      href="/panier"
-      className="relative px-3 py-1 border rounded-full text-sm hover:bg-gray-100"
-    >
+    <NavLink href="/panier">
       Panier
       {count > 0 && (
-        <span className="absolute -top-2 -right-2 bg-[#6c47ff] text-white text-xs rounded-full min-w-5 h-5 flex items-center justify-center px-1">
+        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-ticket px-1.5 text-xs font-medium text-ink tabular-nums no-underline">
           {count}
+          <span className="sr-only"> {count > 1 ? "articles" : "article"}</span>
         </span>
       )}
-    </Link>
+    </NavLink>
   );
 }

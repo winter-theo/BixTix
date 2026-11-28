@@ -16,11 +16,12 @@ export function ClearCartButton() {
 
   return (
     <button
+      type="button"
       onClick={handleClear}
       disabled={isPending}
-      className="text-red-600 hover:underline disabled:opacity-50"
+      className="text-action text-muted hover:text-danger"
     >
-      {isPending ? "Vidage..." : "Vider le panier"}
+      {isPending ? "Vidage…" : "Vider le panier"}
     </button>
   );
 }

@@ -9,9 +9,9 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="bg-[#6c47ff] text-white rounded-md px-6 py-3 disabled:opacity-50"
+      className="btn btn-primary h-11 w-full text-[0.9375rem]"
     >
-      {pending ? "Redirection..." : "Passer la commande"}
+      {pending ? "Redirection vers Stripe…" : "Passer au paiement"}
     </button>
   );
 }

@@ -24,7 +24,7 @@ export async function createProduct(
   } catch {
     return {
       success: false,
-      message: "Vous devez etre connecte pour creer un produit",
+      message: "Vous devez être connecté pour créer un produit",
     };
   }
 
@@ -43,7 +43,7 @@ export async function createProduct(
   if (!validation.success) {
     return {
       success: false,
-      message: "Erreur de validation",
+      message: "Certains champs sont à corriger.",
       errors: validation.error.flatten().fieldErrors,
     };
   }
@@ -65,7 +65,7 @@ export async function createProduct(
     console.error("Erreur creation produit:", error);
     return {
       success: false,
-      message: "Erreur lors de la creation. Le slug est peut-etre deja utilise.",
+      message: "Le produit n'a pas pu être créé. Ce slug est peut-être déjà utilisé.",
     };
   }
 
@@ -86,7 +86,7 @@ export async function updateProduct(
   } catch {
     return {
       success: false,
-      message: "Vous devez etre connecte pour modifier un produit",
+      message: "Vous devez être connecté pour modifier un produit",
     };
   }
 
@@ -106,7 +106,7 @@ export async function updateProduct(
   if (!validation.success) {
     return {
       success: false,
-      message: "Erreur de validation",
+      message: "Certains champs sont à corriger.",
       errors: validation.error.flatten().fieldErrors,
     };
   }
@@ -131,14 +131,14 @@ export async function updateProduct(
       return {
         success: false,
         message:
-          "Ce produit a ete modifie par quelqu'un d'autre. Rechargez la page.",
+          "Ce produit a été modifié par quelqu'un d'autre entre-temps. Rechargez la page pour voir la dernière version.",
       };
     }
   } catch (error) {
     console.error("Erreur modification produit:", error);
     return {
       success: false,
-      message: "Erreur lors de la modification.",
+      message: "Le produit n'a pas pu être modifié.",
     };
   }
 
@@ -159,7 +159,7 @@ export async function deleteProduct(
   } catch {
     return {
       success: false,
-      message: "Vous devez etre connecte pour supprimer un produit",
+      message: "Vous devez être connecté pour supprimer un produit",
     };
   }
 
@@ -180,10 +180,10 @@ export async function deleteProduct(
     console.error("Erreur suppression produit:", error);
     return {
       success: false,
-      message: "Erreur lors de la suppression.",
+      message: "Le produit n'a pas pu être supprimé.",
     };
   }
 
   revalidatePath("/produits");
-  return { success: true, message: "Produit supprime avec succes" };
+  return { success: true, message: "Produit supprimé" };
 }

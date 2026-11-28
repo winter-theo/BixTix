@@ -1,30 +1,35 @@
-// Skeleton affiche pendant le chargement de la liste des produits
+// Squelette affiche pendant le chargement de la liste des produits
+function Bar({ className }: { className: string }) {
+  return <div className={`rounded bg-mist motion-safe:animate-pulse ${className}`} />;
+}
+
 export default function Loading() {
   return (
-    <div className="p-8">
-      <div className="flex justify-between items-center mb-6">
-        <div className="h-8 w-48 bg-gray-200 rounded animate-pulse"></div>
-        <div className="h-10 w-40 bg-gray-200 rounded animate-pulse"></div>
+    <div className="py-12" aria-busy="true">
+      <span className="sr-only">Chargement des produits…</span>
+      <div className="flex items-end justify-between">
+        <div className="space-y-2">
+          <Bar className="h-8 w-32" />
+          <Bar className="h-4 w-44" />
+        </div>
+        <Bar className="h-10 w-36" />
       </div>
 
-      <div className="h-4 w-64 bg-gray-200 rounded animate-pulse mb-4"></div>
-
-      <div className="border rounded">
-        {/* En-tete simule */}
-        <div className="bg-gray-100 p-3 flex gap-4">
-          <div className="h-4 w-32 bg-gray-300 rounded animate-pulse"></div>
-          <div className="h-4 w-20 bg-gray-300 rounded animate-pulse"></div>
-          <div className="h-4 w-16 bg-gray-300 rounded animate-pulse"></div>
+      <div className="mt-8 overflow-hidden rounded-lg border border-line">
+        <div className="h-10 border-b border-line bg-mist" />
+        <div className="divide-y divide-line">
+          {[1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className="flex items-center gap-6 px-4 py-4">
+              <div className="flex-1 space-y-2">
+                <Bar className="h-4 w-40" />
+                <Bar className="h-3 w-24" />
+              </div>
+              <Bar className="h-4 w-16" />
+              <Bar className="hidden h-4 w-20 sm:block" />
+              <Bar className="h-4 w-28" />
+            </div>
+          ))}
         </div>
-        {/* 5 lignes simulees */}
-        {[1, 2, 3, 4, 5].map((i) => (
-          <div key={i} className="border-t p-3 flex gap-4">
-            <div className="h-4 w-40 bg-gray-200 rounded animate-pulse"></div>
-            <div className="h-4 w-20 bg-gray-200 rounded animate-pulse"></div>
-            <div className="h-4 w-16 bg-gray-200 rounded animate-pulse"></div>
-            <div className="h-4 w-24 bg-gray-200 rounded animate-pulse ml-auto"></div>
-          </div>
-        ))}
       </div>
     </div>
   );

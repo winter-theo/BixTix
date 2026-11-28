@@ -1,26 +1,173 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Polices chargees par next/font dans layout.tsx */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Palette */
+@theme {
+  --color-ink: #1c2230;
+  --color-ink-soft: #343c4d;
+  --color-muted: #5d6677;
+  --color-line: #e2e5ea;
+  --color-line-strong: #cdd2da;
+  --color-mist: #f5f6f8;
+  --color-ticket: #ffdf5e;
+  --color-ticket-pale: #fff6cf;
+  --color-danger: #b42318;
+  --color-success: #1e7b4c;
+}
+
+@layer base {
+  html {
+    background: #fff;
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-ticket);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  input[type="number"] {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Boutons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.5rem;
+    padding: 0 1rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 120ms,
+      border-color 120ms;
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-ink-soft);
+  }
+  .btn-secondary {
+    background: #fff;
+    color: var(--color-ink);
+    border-color: var(--color-line-strong);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--color-ink);
+  }
+  .btn-sm {
+    height: 2rem;
+    padding: 0 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  /* Liens et boutons texte */
+  .text-action {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .text-action:hover {
+    text-decoration-color: currentColor;
+  }
+  .text-action:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .text-action-danger {
+    color: var(--color-danger);
+    text-decoration-color: color-mix(in srgb, var(--color-danger) 35%, transparent);
+  }
+
+  /* Champs de formulaire */
+  .field {
+    display: block;
+    width: 100%;
+    height: 2.5rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+  }
+  textarea.field {
+    height: auto;
+    padding: 0.5rem 0.75rem;
+    line-height: 1.5;
+    resize: vertical;
+  }
+  .field::placeholder {
+    color: #9aa1ad;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-ink);
+    box-shadow: 0 0 0 3px rgb(28 34 48 / 0.12);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+
+  /* Recapitulatif du panier en forme de billet detachable */
+  .stub {
+    background: var(--color-ticket-pale);
+    border-radius: 8px;
+  }
+  .stub-tear {
+    position: relative;
+    border-top: 2px dashed rgb(28 34 48 / 0.18);
+  }
+  .stub-tear::before,
+  .stub-tear::after {
+    content: "";
+    position: absolute;
+    top: -11px;
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    background: #fff;
+  }
+  .stub-tear::before {
+    left: -10px;
+  }
+  .stub-tear::after {
+    right: -10px;
+  }
 }

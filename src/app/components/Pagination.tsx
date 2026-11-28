@@ -8,6 +8,10 @@ type Props = {
   baseUrl: string; // ex: "/produits"
 };
 
+const stepClass = "btn btn-secondary btn-sm";
+const stepDisabledClass =
+  "btn btn-sm border-line text-muted/60 cursor-not-allowed";
+
 export function Pagination({
   currentPage,
   totalPages,
@@ -21,46 +25,48 @@ export function Pagination({
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   return (
-    <nav className="flex items-center gap-2 mt-6">
+    <nav
+      aria-label="Pagination"
+      className="mt-6 flex items-center justify-between gap-4 text-sm"
+    >
       {/* Bouton Precedent */}
       {hasPrevious ? (
-        <Link
-          href={`${baseUrl}?page=${currentPage - 1}`}
-          className="px-3 py-1 border rounded hover:bg-gray-100"
-        >
-          Precedent
+        <Link href={`${baseUrl}?page=${currentPage - 1}`} className={stepClass}>
+          Précédent
         </Link>
       ) : (
-        <span className="px-3 py-1 border rounded text-gray-400 cursor-not-allowed">
-          Precedent
+        <span aria-disabled="true" className={stepDisabledClass}>
+          Précédent
         </span>
       )}
 
       {/* Numeros de pages */}
-      {pages.map((page) => (
-        <Link
-          key={page}
-          href={`${baseUrl}?page=${page}`}
-          className={`px-3 py-1 border rounded ${
-            page === currentPage
-              ? "bg-[#6c47ff] text-white"
-              : "hover:bg-gray-100"
-          }`}
-        >
-          {page}
-        </Link>
-      ))}
+      <ol className="flex items-center gap-1">
+        {pages.map((page) => (
+          <li key={page}>
+            <Link
+              href={`${baseUrl}?page=${page}`}
+              aria-current={page === currentPage ? "page" : undefined}
+              aria-label={`Page ${page}`}
+              className={`inline-flex h-8 min-w-8 items-center justify-center rounded-md px-2 tabular-nums ${
+                page === currentPage
+                  ? "bg-ink font-medium text-white"
+                  : "text-muted hover:bg-mist hover:text-ink"
+              }`}
+            >
+              {page}
+            </Link>
+          </li>
+        ))}
+      </ol>
 
       {/* Bouton Suivant */}
       {hasNext ? (
-        <Link
-          href={`${baseUrl}?page=${currentPage + 1}`}
-          className="px-3 py-1 border rounded hover:bg-gray-100"
-        >
+        <Link href={`${baseUrl}?page=${currentPage + 1}`} className={stepClass}>
           Suivant
         </Link>
       ) : (
-        <span className="px-3 py-1 border rounded text-gray-400 cursor-not-allowed">
+        <span aria-disabled="true" className={stepDisabledClass}>
           Suivant
         </span>
       )}

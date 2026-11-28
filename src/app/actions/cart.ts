@@ -26,7 +26,7 @@ export async function addToCart(
   } catch {
     return {
       success: false,
-      message: "Vous devez etre connecte pour ajouter au panier",
+      message: "Connectez-vous pour ajouter un produit au panier",
     };
   }
 
@@ -38,7 +38,7 @@ export async function addToCart(
   if (!validation.success) {
     return {
       success: false,
-      message: "Donnees invalides",
+      message: "Données invalides",
       errors: validation.error.flatten().fieldErrors,
     };
   }
@@ -94,7 +94,7 @@ export async function addToCart(
 
     revalidatePath("/panier");
     revalidatePath("/produits");
-    return { success: true, message: "Produit ajoute au panier" };
+    return { success: true, message: "Produit ajouté au panier" };
   } catch (error) {
     console.error("Erreur addToCart:", error);
     return { success: false, message: "Erreur lors de l'ajout au panier" };
@@ -112,7 +112,7 @@ export async function updateCartItem(
   try {
     user = await requireUser();
   } catch {
-    return { success: false, message: "Vous devez etre connecte" };
+    return { success: false, message: "Vous devez être connecté" };
   }
 
   const validation = updateCartItemSchema.safeParse({
@@ -122,7 +122,7 @@ export async function updateCartItem(
   if (!validation.success) {
     return {
       success: false,
-      message: "Donnees invalides",
+      message: "Données invalides",
       errors: validation.error.flatten().fieldErrors,
     };
   }
@@ -138,7 +138,7 @@ export async function updateCartItem(
     });
 
     if (!item || item.cart.userId !== user.id) {
-      return { success: false, message: "Item introuvable" };
+      return { success: false, message: "Article introuvable" };
     }
 
     await prisma.cartItem.update({
@@ -147,10 +147,10 @@ export async function updateCartItem(
     });
 
     revalidatePath("/panier");
-    return { success: true, message: "Quantite mise a jour" };
+    return { success: true, message: "Quantité mise à jour" };
   } catch (error) {
     console.error("Erreur updateCartItem:", error);
-    return { success: false, message: "Erreur lors de la mise a jour" };
+    return { success: false, message: "Erreur lors de la mise à jour" };
   }
 }
 
@@ -165,14 +165,14 @@ export async function removeCartItem(
   try {
     user = await requireUser();
   } catch {
-    return { success: false, message: "Vous devez etre connecte" };
+    return { success: false, message: "Vous devez être connecté" };
   }
 
   const validation = removeCartItemSchema.safeParse({
     itemId: formData.get("itemId"),
   });
   if (!validation.success) {
-    return { success: false, message: "Item invalide" };
+    return { success: false, message: "Article invalide" };
   }
 
   const { itemId } = validation.data;
@@ -185,13 +185,13 @@ export async function removeCartItem(
     });
 
     if (!item || item.cart.userId !== user.id) {
-      return { success: false, message: "Item introuvable" };
+      return { success: false, message: "Article introuvable" };
     }
 
     await prisma.cartItem.delete({ where: { id: itemId } });
 
     revalidatePath("/panier");
-    return { success: true, message: "Item supprime du panier" };
+    return { success: true, message: "Article retiré du panier" };
   } catch (error) {
     console.error("Erreur removeCartItem:", error);
     return { success: false, message: "Erreur lors de la suppression" };
@@ -206,7 +206,7 @@ export async function clearCart(): Promise<ActionState> {
   try {
     user = await requireUser();
   } catch {
-    return { success: false, message: "Vous devez etre connecte" };
+    return { success: false, message: "Vous devez être connecté" };
   }
 
   try {
@@ -215,14 +215,14 @@ export async function clearCart(): Promise<ActionState> {
     });
 
     if (!cart) {
-      return { success: true, message: "Panier deja vide" };
+      return { success: true, message: "Panier déjà vide" };
     }
 
     // onDelete: Cascade dans le schema -> les CartItem sont supprimes automatiquement
     await prisma.cartItem.deleteMany({ where: { cartId: cart.id } });
 
     revalidatePath("/panier");
-    return { success: true, message: "Panier vide" };
+    return { success: true, message: "Panier vidé" };
   } catch (error) {
     console.error("Erreur clearCart:", error);
     return { success: false, message: "Erreur lors du vidage du panier" };
