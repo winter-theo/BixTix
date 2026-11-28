@@ -1,9 +1,9 @@
 // src/app/page.tsx
-import { SignUpButton } from "@clerk/nextjs";
 import { getCurrentUser } from "@/lib/auth";
 import { searchProducts } from "@/lib/queries/products";
 import { formatPrice } from "@/lib/format";
 import { AddToCartButton } from "@/app/components/AddToCartButton";
+import { SignUpAction } from "@/app/components/AuthButtons";
 
 const roleLabels: Record<string, string> = {
   CLIENT: "Client",
@@ -32,11 +32,7 @@ export default async function Home() {
           </p>
           {!user && (
             <p className="mt-6 text-sm text-muted">
-              <SignUpButton>
-                <button type="button" className="text-action">
-                  Créez un compte
-                </button>
-              </SignUpButton>{" "}
+              <SignUpAction className="text-action">Créez un compte</SignUpAction>{" "}
               pour ajouter des licences à votre panier.
             </p>
           )}

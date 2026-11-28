@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
-import {
-  ClerkProvider,
-  Show,
-  SignInButton,
-  SignUpButton,
-  UserButton,
-} from "@clerk/nextjs";
+import { ClerkProvider, Show, UserButton } from "@clerk/nextjs";
+import { SignInAction, SignUpAction } from "@/app/components/AuthButtons";
 import { CartBadge } from "@/app/components/CartBadge";
 import { NavLink } from "@/app/components/NavLink";
 import { TicketMark } from "@/app/components/TicketMark";
@@ -76,16 +71,12 @@ export default function RootLayout({
 
               <div className="ml-auto flex items-center gap-2">
                 <Show when="signed-out">
-                  <SignInButton>
-                    <button type="button" className="btn btn-sm px-2 text-muted hover:text-ink">
-                      Se connecter
-                    </button>
-                  </SignInButton>
-                  <SignUpButton>
-                    <button type="button" className="btn btn-primary btn-sm">
-                      Créer un compte
-                    </button>
-                  </SignUpButton>
+                  <SignInAction className="btn btn-sm px-2 text-muted hover:text-ink">
+                    Se connecter
+                  </SignInAction>
+                  <SignUpAction className="btn btn-primary btn-sm">
+                    Créer un compte
+                  </SignUpAction>
                 </Show>
                 <Show when="signed-in">
                   <UserButton />

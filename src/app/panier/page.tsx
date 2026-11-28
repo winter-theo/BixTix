@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { SignInButton } from "@clerk/nextjs";
 import { getCurrentUser } from "@/lib/auth";
 import { getCartByUserId, getCartTotal } from "@/lib/queries/cart";
 import { formatPrice, plural } from "@/lib/format";
 import { CartItemRow } from "@/app/components/CartItemRow";
 import { ClearCartButton } from "@/app/components/ClearCartButton";
 import { CheckoutButton } from "@/app/components/CheckoutButton";
+import { SignInAction } from "@/app/components/AuthButtons";
 
 export const metadata: Metadata = { title: "Panier" };
 
@@ -29,11 +29,7 @@ export default async function PanierPage() {
           <p className="text-muted">
             Connectez-vous pour voir votre panier et passer une commande.
           </p>
-          <SignInButton>
-            <button type="button" className="btn btn-primary mt-5">
-              Se connecter
-            </button>
-          </SignInButton>
+          <SignInAction className="btn btn-primary mt-5">Se connecter</SignInAction>
         </div>
       </div>
     );
